@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Interaktif</title>
+</head>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: #fcfcfc;
+  color: #2c3e50;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+.container {
+  width: 80%;
+  max-width: 2000px;
+  min-width: 450px;
+  margin: 0 auto;
+}
+
+.judul {
+  color: black;
+  font-size: 14px;
+  font-weight: bold;
+  font-family:'arial';
+  display: flex;
+  justify-content: center;
+}
+
+h1 {
+  text-align: center;
+  color: #1e3d2f; 
+  font-size: 26px;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between; 
+  padding: 5px 0;
+  background-color: #aaaaaa;
+  border-radius: 0px;
+
+  width: 80%;
+  max-width: 800px;
+  min-width: 450px;
+  margin: 2px auto 20px auto;
+}
+
+.navbar a {
+  flex: 1;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  transition: background 0.3s;
+  padding: 8px 0; 
+  border-radius: 0px; 
+}
+
+.navbar a:hover {
+  background-color: #383838;
+}
+
+.navbar a:active, .navbar a:focus {
+  background-color: #383838;
+}
+
+.page-section {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  padding: 25px;
+  margin-bottom: 30px;
+  border-radius: 4px;
+  scroll-margin-top: 20px;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+
+.tabel-dua-kolom {
+  width: 100%;               
+  border-collapse: collapse; 
+  margin-top: 15px;          
+  font-family: sans-serif;
+}
+
+.tabel-dua-kolom th, 
+.tabel-dua-kolom td {
+  border: 1px solid #a0a0a0; 
+  padding: 10px 12px;       
+  text-align: left;          
+}
+
+.tabel-dua-kolom th {
+  background-color: #f2f2f2; 
+  color: #2c3e50;           
+  font-weight: bold;
+}
+
+.tombol_mode_gelap {
+  background-color: #2c3e50; 
+  color: white;              
+  border: none;              
+  padding: 10px 20px;  
+  width: 140px;      
+  cursor: pointer;           
+  font-size: 14px;           
+  border-radius: 4px;        
+  transition: background-color 0.3s;
+  margin-bottom: 20px; 
+}
+
+body.modegelap {
+  background-color: #121212; 
+  color: #e0e0e0;            
+}
+
+body.modegelap h1, 
+body.modegelap .page-section h2 {
+  color: #81c784;      
+}
+
+body.modegelap .page-section {
+  background-color: #1e1e1e;
+  border-color: #333333;
+}
+
+body.modegelap .tabel-dua-kolom th {
+  background-color: #2a2a2a;
+  color: #81c784;
+}
+
+body.modegelap .page-section a {
+  color: #81c784 !important;
+}
+
+body.modegelap #tombol_mode_gelap {
+  background-color: #ffffff; /* Mengubah latar belakang tombol menjadi putih bersih */
+  color: #121212;            /* Mengubah warna teks/ikon tombol menjadi hitam gelap */
+  border: 0px solid #ffffff; /* Memberikan bingkai putih */
+}
+
+</style>
+
+<body>
+
+<header class="judul">
+  <h1>Gunung Nusantara: Peta Interaktif Pendakian Indonesia</h1>
+</header>
+
+<nav class="navbar">
+  <a href="#home" class="nav-item">Home</a>
+  <a href="#about" class="nav-item">About</a>
+  <a href="#map" class="nav-item">Map</a>
+</nav>
+
+<div class="container">
+
+<button id="tombol_mode_gelap" class="tombol_mode_gelap">
+  Mode Gelap
+</button>
+
+  <section id="home" class="page-section">
+    <hr>
+    <h2><strong>Gunung Nusantara</strong></h2><hr>
+    <p>Ide dari project ini adalah membangun peta interaktif berbasis WebGIS yang dapat menampilkan gunung-gunung di Indonesia yang bisa didaki, sekaligus mengintegrasikan data transportasi publik (terminal dan stasiun) serta tingkat kesulitan (grade) pendakian. Kedepannya diharapkan mampu memberikan informasi dari setiap gunungnya, seperti jumlah pos, jarak setiap pos, ada/tidaknya sumber air, dan biaya pendakian.</p>
+
+    <h4>Adapun yang akan dicakup dalam peta ini adalah:</h4>
+
+    <table class="tabel-dua-kolom">
+      <tr>
+        <th>No</th>
+        <th>Konten</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Destinasi Gunung Indonesia</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Terminal/Stasiun Terdekat & Jaraknya</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Informasi Setiap Gunung</td>
+      </tr>
+    </table>
+
+    <h4>Tujuan:</h4>
+    <ol>
+      <li>Mempermudah pendaki dalam mengumpulkan informasi dari suatu gunung</li>
+      <li>Mempermudah pendaki dalam perencanaan pendakian agar menjadi aman dan nyaman</li>
+    </ol>
+  </section>
+
+  <section id="about" class="page-section">
+    <hr>
+    <h2>About</h2><hr>
+    <p>Nama: Lukman Hakim</p>
+    <p>Pendidikan: Geofisika - Universitas Padjadjaran</p>
+    <p>Pekerjaan: GIS Engineer</p>
+    <p>Kontak: <a href="mailto:lukmansudasrii@gmail.com" style="color: #2c3e50; font-weight: bold; text-decoration: none;">lukmansudasrii@gmail.com</a></p>
+
+    <h5>Feedback</h5>
+    <p>Nama: <input type="text" style="width: 100%; max-width: 300px; padding: 4px;"></p>
+    <p>Saran dan Masukan:</p>
+    <textarea style="width: 100%; height: 80px; resize: vertical;"></textarea>
+  </section>
+
+  <section id="map" class="page-section">
+    <hr>
+    <h2><center>Map</center></h2><hr>
+    
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d16300000!2d113.921327!3d-0.789275!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2c4c07d7496404b7%3A0xe37b4de71badf485!2sIndonesia!5e0!3m2!1sid!2sid!4v1719875000000!5m2!1sid!2sid" 
+      width="100%" 
+      height="900" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </section>
+
+<script>
+  const toggleBtn = document.getElementById('tombol_mode_gelap');
+
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('modegelap');
+    
+    if (document.body.classList.contains('modegelap')) {
+      toggleBtn.innerHTML = 'Mode Terang';
+    } else {
+      toggleBtn.innerHTML = 'Mode Gelap';
+    }
+  });
+
+  // fetching data
+  const url = "https://geoserver.mapid.io/layers_new/get_layer?api_key=c494ce7989904143b75ff83b8efca84e&layer_id=6a4a2f1c1a520199fecf2329&project_id=6a4a2e6e1a520199fecebbca"
+
+  // kode asyncronus
+  async function mengambil_data (){
+    const response = await fetch(url);
+    const data = await response.json();
+    console.log("Data berhasil diambil:", data);
+  }
+  mengambil_data();
+</script>
+
+</div> 
+</body>
+</html>
